@@ -13,8 +13,8 @@ class PrintService {
   static bool get canPrintWeb => !Platform.isWindows; // convertHtml : Android / macOS
 
   /// Dialogue système (choix imprimante, copies, recto-verso, bac…).
-  static Future<bool> printWithDialog(Uint8List pdf, {String name = 'Print Humanum'}) =>
-      Printing.layoutPdf(onLayout: (_) async => pdf, name: name, usePrinterSettings: true);
+  static Future<bool> printWithDialog(Uint8List pdf, {String name = 'Print Humanum'}) async =>
+      await Printing.layoutPdf(onLayout: (_) async => pdf, name: name, usePrinterSettings: true);
 
   static Future<List<Printer>> printers() async {
     if (!canListPrinters) return const [];
@@ -23,8 +23,8 @@ class PrintService {
   }
 
   /// Impression directe sans dialogue (bureau), imprimante mémorisée.
-  static Future<bool> printDirect(Printer printer, Uint8List pdf, {String name = 'Print Humanum'}) =>
-      Printing.directPrintPdf(printer: printer, onLayout: (_) async => pdf, name: name, usePrinterSettings: true);
+  static Future<bool> printDirect(Printer printer, Uint8List pdf, {String name = 'Print Humanum'}) async =>
+      await Printing.directPrintPdf(printer: printer, onLayout: (_) async => pdf, name: name, usePrinterSettings: true);
 
   static Future<Printer?> pickPrinter(BuildContext context) async {
     if (!canListPrinters) return null;

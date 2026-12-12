@@ -161,7 +161,7 @@ class _NotePageState extends State<NotePage> {
           const SizedBox(height: 12),
           TextField(controller: _body, minLines: 12, maxLines: 30, decoration: const InputDecoration(labelText: 'Texte', alignLabelWithHint: true)),
           const SizedBox(height: 12),
-          Choice<double>(label: 'Taille du texte', value: _size, items: const {10.0: 'Petite', 11.0: 'Normale', 13.0: 'Grande', 16.0: 'Très grande'}, onChanged: (v) => setState(() => _size = v)),
+          Choice<double>(label: 'Taille du texte', value: _size, items: {10.0: 'Petite', 11.0: 'Normale', 13.0: 'Grande', 16.0: 'Très grande'}, onChanged: (v) => setState(() => _size = v)),
           const SizedBox(height: 24),
           Align(alignment: Alignment.centerLeft, child: FilledButton(onPressed: _go, child: const Text('Aperçu avant impression'))),
         ]),

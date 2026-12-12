@@ -4,10 +4,10 @@ dist/
 .flutter-plugins
 .flutter-plugins-dependencies
 pubspec.lock
-android/
-windows/
-macos/
-ios/
-linux/
-web/
-test/
+/android/
+/windows/
+/macos/
+/ios/
+/linux/
+/web/
+/test/
