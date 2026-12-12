@@ -28,7 +28,17 @@ def android():
     s = re.sub(r'android:label="[^"]*"', 'android:label="Print Humanum"', s, count=1)
     man.write_text(s, encoding="utf-8")
 
-    # minSdk 21 requis par ML Kit
+    # R8 : ML Kit référence des modules de langues non embarqués (chinois, japonais, coréen, devanagari)
+    (ROOT / "android/app/proguard-rules.pro").write_text(
+        "-dontwarn com.google.mlkit.vision.text.chinese.**\n"
+        "-dontwarn com.google.mlkit.vision.text.devanagari.**\n"
+        "-dontwarn com.google.mlkit.vision.text.japanese.**\n"
+        "-dontwarn com.google.mlkit.vision.text.korean.**\n"
+        "-keep class com.google.mlkit.** { *; }\n",
+        encoding="utf-8",
+    )
+
+    # minSdk 24 (ML Kit)
     for name in ("build.gradle.kts", "build.gradle"):
         g = ROOT / "android/app" / name
         if g.exists():
