@@ -38,7 +38,7 @@ jobs:
         run: choco install unzip -y --no-progress
       - uses: subosito/flutter-action@v2
         with: { channel: stable, flutter-version: "${{ env.FLUTTER_VERSION }}", cache: true }
-      - run: flutter create --platforms=windows --project-name print_humanum --org fr.humanum .
+      - run: flutter create --platforms=windows,android --project-name print_humanum --org fr.humanum .
       - run: python tool/patch_platforms.py
       - run: flutter pub get
       - run: dart run flutter_launcher_icons
@@ -61,7 +61,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: subosito/flutter-action@v2
         with: { channel: stable, flutter-version: "${{ env.FLUTTER_VERSION }}", cache: true }
-      - run: flutter create --platforms=macos --project-name print_humanum --org fr.humanum .
+      - run: flutter create --platforms=macos,android --project-name print_humanum --org fr.humanum .
       - run: python3 tool/patch_platforms.py
       - run: flutter pub get
       - run: dart run flutter_launcher_icons
