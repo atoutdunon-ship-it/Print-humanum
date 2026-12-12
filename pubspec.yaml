@@ -1,0 +1,59 @@
+name: print_humanum
+description: Print Humanum — impression, scan, OCR, conversion et modèles imprimables (HUMANUM Conseils & Formation).
+publish_to: none
+version: 1.0.0+1
+
+environment:
+  sdk: ">=3.9.0 <4.0.0"
+  flutter: ">=3.35.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  printing: ^5.13.4
+  pdf: ^3.11.1
+  image: ^4.2.0
+  file_picker: ^8.1.2
+  path_provider: ^2.1.4
+  path: ^1.9.0
+  http: ^1.2.2
+  xml: ^6.5.0
+  archive: ^3.6.1
+  multicast_dns: ^0.3.2+7
+  share_plus: ^10.0.2
+  intl: any # version imposée par flutter_localizations
+  # Android uniquement (ignorés à l'exécution sur Windows / macOS)
+  google_mlkit_document_scanner: ^0.4.0
+  google_mlkit_text_recognition: ^0.15.0
+
+dev_dependencies:
+  flutter_lints: ^4.0.0
+
+  flutter_launcher_icons: ^0.14.1
+
+flutter_launcher_icons:
+  android: true
+  image_path: assets/logo/print-humanum-1024.png
+  adaptive_icon_background: "#000000"
+  adaptive_icon_foreground: assets/logo/print-humanum-foreground.png
+  windows:
+    generate: true
+    image_path: assets/logo/print-humanum-1024.png
+    icon_size: 256
+  macos:
+    generate: true
+    image_path: assets/logo/print-humanum-1024.png
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/fonts/
+    - assets/logo/
+  fonts:
+    - family: Inter
+      fonts:
+        - asset: assets/fonts/Inter-Regular.ttf
+        - asset: assets/fonts/Inter-Bold.ttf
+          weight: 700

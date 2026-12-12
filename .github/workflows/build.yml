@@ -1,0 +1,73 @@
+name: Print Humanum — compilation Android, Windows, macOS
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+env:
+  FLUTTER_VERSION: "3.35.x"
+
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: "17" }
+      - uses: subosito/flutter-action@v2
+        with: { channel: stable, flutter-version: "${{ env.FLUTTER_VERSION }}", cache: true }
+      - run: flutter create --platforms=android --project-name print_humanum --org fr.humanum .
+      - run: python3 tool/patch_platforms.py
+      - run: flutter pub get
+      - run: dart run flutter_launcher_icons
+      - run: flutter build apk --release --split-per-abi
+      - run: flutter build apk --release
+      - run: |
+          mkdir -p out
+          cp build/app/outputs/flutter-apk/app-release.apk "out/Print Humanum.apk"
+          cp build/app/outputs/flutter-apk/app-arm64-v8a-release.apk "out/Print Humanum arm64.apk"
+      - uses: actions/upload-artifact@v4
+        with: { name: Print Humanum Android, path: out/ }
+
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with: { channel: stable, flutter-version: "${{ env.FLUTTER_VERSION }}", cache: true }
+      - run: flutter create --platforms=windows --project-name print_humanum --org fr.humanum .
+      - run: python tool/patch_platforms.py
+      - run: flutter pub get
+      - run: dart run flutter_launcher_icons
+      - run: flutter build windows --release
+      - name: Installateur (Inno Setup)
+        shell: pwsh
+        run: |
+          choco install innosetup -y --no-progress
+          & "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" tool\installer.iss
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Print Humanum Windows
+          path: |
+            build/windows/x64/runner/Release/
+            dist/*.exe
+
+  macos:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with: { channel: stable, flutter-version: "${{ env.FLUTTER_VERSION }}", cache: true }
+      - run: flutter create --platforms=macos --project-name print_humanum --org fr.humanum .
+      - run: python3 tool/patch_platforms.py
+      - run: flutter pub get
+      - run: dart run flutter_launcher_icons
+      - run: flutter build macos --release
+      - name: Image disque .dmg
+        run: |
+          APP="build/macos/Build/Products/Release/Print Humanum.app"
+          codesign --force --deep --sign - "$APP"
+          mkdir -p dist && hdiutil create -volname "Print Humanum" -srcfolder "$APP" -ov -format UDZO "dist/Print Humanum.dmg"
+      - uses: actions/upload-artifact@v4
+        with: { name: Print Humanum macOS, path: dist/ }
