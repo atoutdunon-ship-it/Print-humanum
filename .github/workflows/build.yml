@@ -5,6 +5,9 @@ on:
     branches: [main]
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 env:
   FLUTTER_VERSION: "3.35.x"
 
@@ -48,12 +51,11 @@ jobs:
         run: |
           choco install innosetup -y --no-progress
           & "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" tool\installer.iss
+          Compress-Archive -Path build\windows\x64\runner\Release\* -DestinationPath "dist\Print Humanum Windows portable.zip"
       - uses: actions/upload-artifact@v4
         with:
           name: Print Humanum Windows
-          path: |
-            build/windows/x64/runner/Release/
-            dist/*.exe
+          path: dist/
 
   macos:
     runs-on: macos-latest
@@ -73,3 +75,21 @@ jobs:
           mkdir -p dist && hdiutil create -volname "Print Humanum" -srcfolder "$APP" -ov -format UDZO "dist/Print Humanum.dmg"
       - uses: actions/upload-artifact@v4
         with: { name: Print Humanum macOS, path: dist/ }
+
+  release:
+    needs: [android, windows, macos]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { path: files, merge-multiple: true }
+      - run: ls -la files
+      - uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.0.${{ github.run_number }}
+          name: Print Humanum 1.0.${{ github.run_number }}
+          body: |
+            Print Humanum — HUMANUM CONSEILS & FORMATION
+            - Android : Print Humanum.apk (universel) ou Print Humanum arm64.apk
+            - Windows : Print Humanum Setup.exe (installateur) ou version portable .zip
+            - macOS : Print Humanum.dmg (premier lancement : clic droit puis Ouvrir)
+          files: files/*
